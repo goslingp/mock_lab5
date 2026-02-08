@@ -1,6 +1,10 @@
+import pytest
+
+
 from simple_function import simple_function
 
-def test_simple_function(monkeypatch):
+
+def test_simple_function1(monkeypatch):
     inputs = iter(["Peter", "Soccer"])
     monkeypatch.setattr('builtins.input', lambda _: next(inputs))
     outputs = []
@@ -9,5 +13,3 @@ def test_simple_function(monkeypatch):
     simple_function()
     assert outputs == ["Hello, Peter! Your favorite sport is Soccer."]
 
-
-    
